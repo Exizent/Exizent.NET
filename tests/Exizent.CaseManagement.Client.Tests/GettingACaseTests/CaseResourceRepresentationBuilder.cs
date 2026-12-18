@@ -34,6 +34,7 @@ public class CaseResourceRepresentationBuilder
     private CompanyAddressResourceRepresentation _address = new();
     private FormSettingsResourceRepresentation? _formSettings;
     private readonly List<CashAccountResourceRepresentation> _cashAccounts = new();
+    private readonly List<Guid> _executorOrder = new();
 
     public CaseResourceRepresentationBuilder WithCompanyCaseId(string companyCaseId)
     {
@@ -141,6 +142,12 @@ public class CaseResourceRepresentationBuilder
         return this;
     }
 
+    public CaseResourceRepresentationBuilder WithExecutorOrder(params Guid[] executorIds)
+    {
+        _executorOrder.AddRange(executorIds);
+        return this;
+    }
+
     public CaseResourceRepresentation Build()
     {
         return new CaseResourceRepresentation
@@ -173,6 +180,7 @@ public class CaseResourceRepresentationBuilder
                 }
             },
             CashAccounts = _cashAccounts,
+            ExecutorOrder = _executorOrder,
         };
     }
 }
