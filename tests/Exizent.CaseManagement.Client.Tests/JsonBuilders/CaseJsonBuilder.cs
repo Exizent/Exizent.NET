@@ -91,6 +91,12 @@ public static class CaseJsonBuilder
                 CashAccountJsonBuilder.Build).ToArray<JsonNode?>()));
         }
 
+        if (resourceRepresentation.ExecutorOrder.Count > 0)
+        {
+            jsonObject.Add("executorOrder", new JsonArray(resourceRepresentation.ExecutorOrder
+                .Select(id => (JsonNode?)JsonValue.Create(id)).ToArray()));
+        }
+
         return jsonObject;
     }
 }

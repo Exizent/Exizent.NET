@@ -16,6 +16,7 @@ namespace Exizent.CaseManagement.Client.Models;
 public class CaseResourceRepresentation
 {
     private readonly IReadOnlyList<CashAccountResourceRepresentation>? _cashAccounts;
+    private readonly IReadOnlyList<Guid>? _executorOrder;
 
     public Guid Id { get; init; }
     public string CompanyCaseId { get; init; } = null!;
@@ -45,5 +46,11 @@ public class CaseResourceRepresentation
     {
         get => _cashAccounts ?? Array.Empty<CashAccountResourceRepresentation>();
         init => _cashAccounts = value;
+    }
+
+    public IReadOnlyList<Guid> ExecutorOrder
+    {
+        get => _executorOrder ?? Array.Empty<Guid>();
+        init => _executorOrder = value;
     }
 }
